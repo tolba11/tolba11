@@ -14,6 +14,6 @@
 
 <br />
 
-<a href="https://www.linkedin.com/in/yassin-tolba/"><img src="cards/btn-linkedin.svg" height="46" alt="LinkedIn" /></a>&nbsp>
+<a href="https://www.linkedin.com/in/yassin-tolba/"><img src="cards/btn-linkedin.svg" height="46" alt="LinkedIn" /></a>
 
 </div>

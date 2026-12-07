@@ -124,8 +124,8 @@ def counter(x, y, final, cls, size, fill, begin=0.7, dur=1.3, steps=14, extra=""
 
 # ── hero ─────────────────────────────────────────────────────────────────
 
-def hero(asof):
-    W, H = 1200, 470
+def hero(asof, mobile=False):
+    W, H = (640, 930) if mobile else (1200, 470)
     b = [frame(W, H)]
     b.append('<defs>'
              f'<clipPath id="card"><rect width="{W}" height="{H}" rx="18"/></clipPath>'
@@ -146,47 +146,65 @@ def hero(asof):
              f'<rect x="32" y="28" width="74" height="24" rx="4" fill="{AMBER}"/>'
              + t(43, 45, "TOLBA", "mb", 13, ON_ACCENT)
              + t(116, 45, "<GO>", "m", 13, AMBER)
-             + t(170, 45, "FINANCE x AI SYSTEMS", "m", 13, MUTED)
-             + f'<circle cx="1120" cy="40" r="4" fill="{GREEN}"{anim("live", 1.6, 0, "ease-in-out", "infinite")}/>'
-             + t(1132, 45, "LIVE", "mb", 12, GREEN)
+             + ("" if mobile else t(170, 45, "FINANCE x AI SYSTEMS", "m", 13, MUTED))
+             + f'<circle cx="{W-80}" cy="40" r="4" fill="{GREEN}"{anim("live", 1.6, 0, "ease-in-out", "infinite")}/>'
+             + t(W - 68, 45, "LIVE", "mb", 12, GREEN)
              + "</g>")
     b.append(f'<line x1="32" y1="70" x2="{W-32}" y2="70" stroke="{LINE}"/>')
 
     # name, subtitle
-    b.append(f'<g{anim("up", .9, .25)}>'
-             + t(28, 196, "Yassin Tolba", "s", 128, "url(#shine)", 'letter-spacing="-1"')
-             + "</g>")
-    b.append(f'<g{anim("up", .9, .5)}>' + t(34, 250, "Building software for financial services", "si", 40, MUTED) + "</g>")
+    if mobile:
+        b.append(f'<g{anim("up", .9, .25)}>'
+                 + t(26, 186, "Yassin Tolba", "s", 112, "url(#shine)", 'letter-spacing="-1"') + "</g>")
+        b.append(f'<g{anim("up", .9, .5)}>' + t(32, 246, "Building software for", "si", 40, MUTED)
+                 + t(32, 292, "financial services", "si", 40, MUTED) + "</g>")
+    else:
+        b.append(f'<g{anim("up", .9, .25)}>'
+                 + t(28, 196, "Yassin Tolba", "s", 128, "url(#shine)", 'letter-spacing="-1"') + "</g>")
+        b.append(f'<g{anim("up", .9, .5)}>' + t(34, 250, "Building software for financial services", "si", 40, MUTED) + "</g>")
 
     # typed terminal lines
-    lines = [
-        ("covering", "investment banking · private equity"),
-        ("        ", "venture capital · asset management · public finance"),
-        ("building", "enterprise agentic AI for financial services"),
-        ("shipping", "agent desks, research terminals, deal workflows"),
-    ]
-    y0, lh, size = 296, 26, 15.5
+    if mobile:
+        lines = [
+            ("covering", "investment banking"),
+            ("        ", "private equity · venture capital"),
+            ("        ", "asset management · public finance"),
+            ("building", "enterprise agentic AI"),
+            ("        ", "for financial services"),
+            ("shipping", "agent desks, research terminals,"),
+            ("        ", "deal workflows"),
+        ]
+        y0, lh, size = 360, 33, 19.5
+    else:
+        lines = [
+            ("covering", "investment banking · private equity"),
+            ("        ", "venture capital · asset management · public finance"),
+            ("building", "enterprise agentic AI for financial services"),
+            ("shipping", "agent desks, research terminals, deal workflows"),
+        ]
+        y0, lh, size = 296, 26, 15.5
     cw = size * MONO_W
     covers = []
     for i, (k, v) in enumerate(lines):
         y = y0 + i * lh
         n = len(k) + len(v) + 4
         width = n * cw
-        delay = 1.1 + i * 0.75
+        delay = 1.1 + i * (0.5 if mobile else 0.75)
         b.append((t(36, y, ">", "mb", size, AMBER) if k.strip() else "") + t(36 + 2 * cw, y, k.strip(), "mb", size, AMBER)
                  + t(36 + (len(k) + 4) * cw, y, v, "m", size, PAPER))
         if not STATIC:
             # a cover that slides away in character sized steps = typewriter
-            covers.append(f'<rect x="{30}" y="{y-17}" width="{width+12:.0f}" height="24" fill="{INK}" class="lft" '
+            covers.append(f'<rect x="{30}" y="{y-size-2:.0f}" width="{width+12:.0f}" height="{size*1.6:.0f}" fill="{INK}" class="lft" '
                      f'style="animation:typ{i} .7s steps({n}) {delay:.2f}s both"/>')
     b.append('<g clip-path="url(#typeclip)">' + "".join(covers) + "</g>")
+    cur_t = 1.1 + len(lines) * (0.5 if mobile else 0.75)
     cursor_x = 36 + (len(lines[-1][0]) + len(lines[-1][1]) + 5) * cw
-    b.append(f'<rect x="{cursor_x:.0f}" y="{y0 + (len(lines)-1)*lh - 14}" width="9" height="18" fill="{AMBER}"'
-             + ("" if STATIC else ' style="animation:fade .01s 3.4s both, blink 1.05s steps(1) 3.4s infinite"')
+    b.append(f'<rect x="{cursor_x:.0f}" y="{y0 + (len(lines)-1)*lh - size*.9:.0f}" width="{size*.58:.0f}" height="{size*1.15:.0f}" fill="{AMBER}"'
+             + ("" if STATIC else f' style="animation:fade .01s {cur_t:.2f}s both, blink 1.05s steps(1) {cur_t:.2f}s infinite"')
              + "/>")
 
     # chart panel
-    px, py, pw, ph = 812, 92, 356, 236
+    px, py, pw, ph = (32, 600, 576, 236) if mobile else (812, 92, 356, 236)
     b.append(f'<g{anim("fade", .8, .4)}>'
              f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" fill="{PANEL}" stroke="{LINE}"/>'
              f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" fill="url(#dots)" opacity=".7"/>'
@@ -199,7 +217,8 @@ def hero(asof):
         b.append(f'<line x1="{px+16}" y1="{gy}" x2="{px+pw-60}" y2="{gy}" stroke="{LINE}" stroke-dasharray="3 5"/>')
 
     rng = random.Random(11)
-    n, cx0, cxw = 20, px + 26, 13.6
+    n, cx0 = 20, px + 26
+    cxw = (pw - 82) / n
     lo_y, hi_y = py + ph - 22, py + 50
     price, series = 40.0, []
     for i in range(n):
@@ -231,7 +250,7 @@ def hero(asof):
              + t(px + pw - 47, last_y + 4.5, "SHIP", "mb", 12, ON_ACCENT) + "</g>")
 
     # ticker tape
-    ty = 426
+    ty = H - 44
     b.append(f'<rect x="0" y="{ty-24}" width="{W}" height="{H-ty+24}" fill="{PANEL}"/>'
              f'<line x1="0" y1="{ty-24}" x2="{W}" y2="{ty-24}" stroke="{LINE}"/>')
     items = [
@@ -240,20 +259,20 @@ def hero(asof):
         ("PUBLIC FINANCE", "ANALYSIS", True), ("ENTERPRISE AGENTIC AI", "IN PRODUCTION", True),
         ("AS OF", asof, False),
     ]
-    size = 14
-    cw = size * MONO_W
+    tsize = 14
+    tcw = tsize * MONO_W
     seq, x = [], 0.0
     for k, v, up in items:
-        seq.append(t(x, ty + 12, k, "mb", size, PAPER))
-        x += (len(k) + 1) * cw
+        seq.append(t(x, ty + 12, k, "mb", tsize, PAPER))
+        x += (len(k) + 1) * tcw
         if v:
-            seq.append(t(x, ty + 12, v, "m", size, AMBER))
-            x += (len(v) + 1) * cw
+            seq.append(t(x, ty + 12, v, "m", tsize, AMBER))
+            x += (len(v) + 1) * tcw
         if up:
             seq.append(tri_up(x, ty + 11, 9))
-            x += 2 * cw
-        seq.append(f'<circle cx="{x + 1.5*cw:.1f}" cy="{ty+7}" r="2" fill="{DIM}"/>')
-        x += 3 * cw
+            x += 2 * tcw
+        seq.append(f'<circle cx="{x + 1.5*tcw:.1f}" cy="{ty+7}" r="2" fill="{DIM}"/>')
+        x += 3 * tcw
     tape_w = x
     group = "".join(seq)
     speed = 55  # px per second
@@ -262,9 +281,9 @@ def hero(asof):
            f"@keyframes tape{{from{{transform:translateX(0)}}to{{transform:translateX(-{tape_w:.1f}px)}}}}")
     for i, (k, v) in enumerate(lines):
         n = len(k) + len(v) + 4
-        css += f"@keyframes typ{i}{{from{{transform:translateX(0)}}to{{transform:translateX({n*15.5*MONO_W+12:.0f}px)}}}}"
+        css += f"@keyframes typ{i}{{from{{transform:translateX(0)}}to{{transform:translateX({n*size*MONO_W+12:.0f}px)}}}}"
     # the typing covers must not spill over the chart panel once slid away
-    b.insert(1, f'<defs><clipPath id="typeclip"><rect x="0" y="0" width="800" height="{H}"/></clipPath></defs>')
+    b.insert(1, f'<defs><clipPath id="typeclip"><rect x="0" y="0" width="{W - 3 if mobile else 800}" height="{H}"/></clipPath></defs>')
     b.append("</g>")
     body = "".join(b)
     return svg(W, H, body, ["serif", "serif-italic", "mono", "mono-bold"], css,
@@ -318,7 +337,7 @@ def icon(kind, accent, d):
     return "".join(g)
 
 
-def tile(idx, accent, kind, name, desc, tag, delay):
+def tile_body(idx, accent, kind, name, desc, tag, delay):
     W, H = 400, 300
     b = [f'<g class="card"{anim("swing", 1.0, delay)}>', frame(W, H)]
     b.append(f'<rect x="28" y="0" width="64" height="4" rx="2" fill="{accent}"/>')
@@ -331,7 +350,38 @@ def tile(idx, accent, kind, name, desc, tag, delay):
     for i, line in enumerate(desc):
         b.append(f'<g{anim("up", .6, delay + 1.05 + i*.1)}>' + t(29, 258 + i * 19, line, "m", 12.5, MUTED) + "</g>")
     b.append("</g>")
-    return svg(W, H, "".join(b), ["serif", "mono", "mono-bold"], ".card{transform-origin:50% 100%}", name)
+    return "".join(b)
+
+
+def tiles_desktop():
+    gap = 20
+    W, H = 400 * 3 + gap * 2, 300
+    parts = []
+    for i, (_, kw) in enumerate(TILES):
+        parts.append(f'<g transform="translate({i*(400+gap)} 0)">{tile_body(**kw)}</g>')
+    return svg(W, H, "".join(parts), ["serif", "mono", "mono-bold"], ".card{transform-origin:50% 100%}",
+               "Agentic desks, research terminals, deal workflows")
+
+
+def tiles_mobile():
+    W, RH = 640, 200
+    H = RH * len(TILES) + 16 * (len(TILES) - 1)
+    parts = []
+    for i, (_, kw) in enumerate(TILES):
+        y = i * (RH + 16)
+        d = 0.15 * i
+        a = kw["accent"]
+        g = [f'<g transform="translate(0 {y})"><g class="card"{anim("swing", 1.0, d)}>', frame(W, RH)]
+        g.append(f'<rect x="0" y="28" width="4" height="64" rx="2" fill="{a}"/>')
+        g.append(f'<g transform="translate(6 -40) scale(.95)">{icon(kw["kind"], a, d)}</g>')
+        g.append(t(272, 52, f'{kw["idx"]:02d}', "mb", 15, a) + t(304, 52, kw["tag"], "m", 15, MUTED))
+        g.append(f'<g{anim("up", .6, d + .9)}>' + t(270, 104, kw["name"], "s", 42, PAPER) + "</g>")
+        for j, line in enumerate(kw["desc"]):
+            g.append(f'<g{anim("up", .6, d + 1.05 + j*.1)}>' + t(272, 140 + j * 24, line, "m", 15, MUTED) + "</g>")
+        g.append("</g></g>")
+        parts.append("".join(g))
+    return svg(W, H, "".join(parts), ["serif", "mono", "mono-bold"], ".card{transform-origin:50% 100%}",
+               "Agentic desks, research terminals, deal workflows")
 
 
 TILES = [
@@ -363,8 +413,9 @@ def main():
     asof = dt.date.today().strftime("%d %b %Y").upper()
     cards = {"hero.svg": hero(asof), "btn-linkedin.svg": button("LINKEDIN", BLUE, 200),
              "btn-terminal.svg": button("LIVE TERMINAL", GREEN, 250)}
-    for name, kw in TILES:
-        cards[f"tile-{name}.svg"] = tile(**kw)
+    cards["hero-mobile.svg"] = hero(asof, mobile=True)
+    cards["tiles.svg"] = tiles_desktop()
+    cards["tiles-mobile.svg"] = tiles_mobile()
     for name, data in cards.items():
         (OUT / name).write_text(data, encoding="utf-8")
         print(f"{name:28s} {len(data)/1024:6.1f} KB")

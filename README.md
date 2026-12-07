@@ -1,12 +1,16 @@
 <div align="center">
 
-<img src="cards/hero.svg" width="100%" alt="Yassin Tolba: Building software for financial services" />
+<picture>
+  <source media="(max-width: 700px)" srcset="cards/hero-mobile.svg" />
+  <img src="cards/hero.svg" width="100%" alt="Yassin Tolba: Building software for financial services" />
+</picture>
 
-<br />
-
-<a href="https://github.com/tolba11?tab=repositories"><img src="cards/tile-agents.svg" width="32.5%" alt="Agentic desks" /></a>
-<a href="https://github.com/tolba11?tab=repositories"><img src="cards/tile-terminals.svg" width="32.5%" alt="Research terminals" /></a>
-<a href="https://github.com/tolba11?tab=repositories"><img src="cards/tile-workflows.svg" width="32.5%" alt="Deal workflows" /></a>
+<a href="https://github.com/tolba11?tab=repositories">
+<picture>
+  <source media="(max-width: 700px)" srcset="cards/tiles-mobile.svg" />
+  <img src="cards/tiles.svg" width="100%" alt="Agentic desks, research terminals, deal workflows" />
+</picture>
+</a>
 
 <br />
 

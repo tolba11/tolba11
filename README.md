@@ -4,9 +4,9 @@
 
 <br />
 
-<a href="https://github.com/tolba11/Investment-Banking-Deal-Floor-AI-Agents"><img src="cards/tile-deal-floor.svg" width="32.5%" alt="Deal Floor: 42 investment banking agents" /></a>
-<a href="https://github.com/tolba11/Family-Office-Investment-Team"><img src="cards/tile-family-office.svg" width="32.5%" alt="Family Office Desk: 7 agent seats" /></a>
-<a href="https://github.com/tolba11/Custom-Finance-Terminal-AI-Agents"><img src="cards/tile-pyramid-terminal.svg" width="32.5%" alt="Pyramid Terminal: 14 functions" /></a>
+<a href="https://github.com/tolba11?tab=repositories"><img src="cards/tile-agents.svg" width="32.5%" alt="Agentic desks" /></a>
+<a href="https://github.com/tolba11?tab=repositories"><img src="cards/tile-terminals.svg" width="32.5%" alt="Research terminals" /></a>
+<a href="https://github.com/tolba11?tab=repositories"><img src="cards/tile-workflows.svg" width="32.5%" alt="Deal workflows" /></a>
 
 <br />
 

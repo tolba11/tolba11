@@ -125,7 +125,7 @@ def counter(x, y, final, cls, size, fill, begin=0.7, dur=1.3, steps=14, extra=""
 # ── hero ─────────────────────────────────────────────────────────────────
 
 def hero(asof):
-    W, H = 1200, 456
+    W, H = 1200, 470
     b = [frame(W, H)]
     b.append('<defs>'
              f'<clipPath id="card"><rect width="{W}" height="{H}" rx="18"/></clipPath>'
@@ -160,11 +160,12 @@ def hero(asof):
 
     # typed terminal lines
     lines = [
-        ("agents", "42 banking methods, chained into mandates"),
-        ("desks ", "specialist seats that grade their own work"),
-        ("ships ", "a live Bloomberg style terminal on Streamlit"),
+        ("covering", "investment banking · private equity"),
+        ("        ", "venture capital · asset management · public finance"),
+        ("building", "enterprise agentic AI for financial services"),
+        ("shipping", "agent desks, research terminals, deal workflows"),
     ]
-    y0, lh, size = 304, 28, 15.5
+    y0, lh, size = 296, 26, 15.5
     cw = size * MONO_W
     covers = []
     for i, (k, v) in enumerate(lines):
@@ -172,7 +173,7 @@ def hero(asof):
         n = len(k) + len(v) + 4
         width = n * cw
         delay = 1.1 + i * 0.75
-        b.append(t(36, y, ">", "mb", size, AMBER) + t(36 + 2 * cw, y, k, "mb", size, AMBER)
+        b.append((t(36, y, ">", "mb", size, AMBER) if k.strip() else "") + t(36 + 2 * cw, y, k.strip(), "mb", size, AMBER)
                  + t(36 + (len(k) + 4) * cw, y, v, "m", size, PAPER))
         if not STATIC:
             # a cover that slides away in character sized steps = typewriter
@@ -180,7 +181,7 @@ def hero(asof):
                      f'style="animation:typ{i} .7s steps({n}) {delay:.2f}s both"/>')
     b.append('<g clip-path="url(#typeclip)">' + "".join(covers) + "</g>")
     cursor_x = 36 + (len(lines[-1][0]) + len(lines[-1][1]) + 5) * cw
-    b.append(f'<rect x="{cursor_x:.0f}" y="{y0 + 2*lh - 14}" width="9" height="18" fill="{AMBER}"'
+    b.append(f'<rect x="{cursor_x:.0f}" y="{y0 + (len(lines)-1)*lh - 14}" width="9" height="18" fill="{AMBER}"'
              + ("" if STATIC else ' style="animation:fade .01s 3.4s both, blink 1.05s steps(1) 3.4s infinite"')
              + "/>")
 
@@ -230,14 +231,13 @@ def hero(asof):
              + t(px + pw - 47, last_y + 4.5, "SHIP", "mb", 12, ON_ACCENT) + "</g>")
 
     # ticker tape
-    ty = 412
+    ty = 426
     b.append(f'<rect x="0" y="{ty-24}" width="{W}" height="{H-ty+24}" fill="{PANEL}"/>'
              f'<line x1="0" y1="{ty-24}" x2="{W}" y2="{ty-24}" stroke="{LINE}"/>')
     items = [
-        ("DEAL FLOOR", "42 AGENTS", True), ("SELL SIDE M&A", "27 AGENTS", True),
-        ("BUY SIDE", "22 AGENTS", True), ("SPONSOR LBO", "18 AGENTS", True),
-        ("CAPITAL RAISE", "22 AGENTS", True), ("FAMILY OFFICE DESK", "7 SEATS", True),
-        ("PYRAMID TERMINAL", "LIVE", True), ("EQUITY RESEARCH", "9 AGENT PIPELINE", True),
+        ("INVESTMENT BANKING", "AGENTS", True), ("PRIVATE EQUITY", "DILIGENCE", True),
+        ("VENTURE CAPITAL", "SOURCING", True), ("ASSET MANAGEMENT", "RESEARCH", True),
+        ("PUBLIC FINANCE", "ANALYSIS", True), ("ENTERPRISE AGENTIC AI", "IN PRODUCTION", True),
         ("AS OF", asof, False),
     ]
     size = 14
@@ -273,36 +273,77 @@ def hero(asof):
 
 # ── project tiles ────────────────────────────────────────────────────────
 
-def tile(idx, accent, big, unit, name, desc, tag, delay):
+def icon(kind, accent, d):
+    """Animated glyph for each capability tile (box ~ x 28..200, y 70..180)."""
+    g = []
+    if kind == "agents":
+        cx, cy = 92, 128
+        nodes = [(36, 92), (150, 86), (34, 168), (156, 166), (92, 70)]
+        for i, (x, y) in enumerate(nodes):
+            g.append(f'<line x1="{cx}" y1="{cy}" x2="{x}" y2="{y}" stroke="{accent}" stroke-width="2" '
+                     f'pathLength="1" stroke-dasharray="1" stroke-opacity=".6"'
+                     + ("" if STATIC else f' style="animation:draw .5s ease-out {d+.2+i*.08:.2f}s both"') + "/>")
+        for i, (x, y) in enumerate(nodes):
+            g.append(f'<g class="fb"{anim("pop", .45, d + .6 + i*.08)}><circle cx="{x}" cy="{y}" r="9" fill="{INK}" '
+                     f'stroke="{accent}" stroke-width="2"/></g>')
+        g.append(f'<circle cx="{cx}" cy="{cy}" r="16" fill="none" stroke="{accent}" stroke-width="1.5" class="fb"'
+                 + ("" if STATIC else f' style="animation:ring 2.2s ease-out {d+1.4:.2f}s infinite"') + "/>")
+        g.append(f'<g class="fb"{anim("pop", .5, d + .3)}><circle cx="{cx}" cy="{cy}" r="16" fill="{accent}"/></g>')
+    elif kind == "terminals":
+        hs = [34, 58, 44, 76, 62, 96, 84, 112]
+        for i, h in enumerate(hs):
+            x = 30 + i * 21
+            g.append(f'<rect x="{x}" y="{184-h}" width="13" height="{h}" rx="2" fill="{accent}" '
+                     f'fill-opacity="{.35 + .65*i/len(hs):.2f}" class="bot"{anim("grow", .55, d + .3 + i*.07)}/>')
+        g.append(f'<path d="M30 150 L72 132 L114 138 L156 104 L198 78" pathLength="1" fill="none" stroke="{PAPER}" '
+                 f'stroke-width="2" stroke-dasharray="1" stroke-linecap="round"'
+                 + ("" if STATIC else f' style="animation:draw 1s ease-out {d+1.0:.2f}s both"') + "/>")
+        g.append(f'<circle cx="198" cy="78" r="5" fill="{PAPER}"{anim("pop", .4, d + 1.9)} class="fb"/>')
+    else:  # workflows
+        boxes = [(28, 108), (98, 108), (168, 108)]
+        for i, (x, y) in enumerate(boxes):
+            g.append(f'<g class="fb"{anim("pop", .45, d + .3 + i*.35)}><rect x="{x}" y="{y}" width="48" height="48" rx="10" '
+                     f'fill="{PANEL}" stroke="{accent}" stroke-width="2"/>'
+                     f'<rect x="{x+12}" y="{y+16}" width="24" height="4" rx="2" fill="{accent}"/>'
+                     f'<rect x="{x+12}" y="{y+26}" width="16" height="4" rx="2" fill="{accent}" fill-opacity=".5"/></g>')
+            if i < 2:
+                ax = x + 52
+                g.append(f'<path d="M{ax} {y+24} L{ax+14} {y+24} M{ax+9} {y+19} L{ax+14} {y+24} L{ax+9} {y+29}" '
+                         f'pathLength="1" fill="none" stroke="{PAPER}" stroke-width="2" stroke-dasharray="1" '
+                         f'stroke-linecap="round" stroke-linejoin="round"'
+                         + ("" if STATIC else f' style="animation:draw .35s ease-out {d+.55+i*.35:.2f}s both"') + "/>")
+        g.append(f'<g class="fb"{anim("pop", .45, d + 1.5)}><circle cx="216" cy="108" r="9" fill="{GREEN}"/>'
+                 f'<path d="M212 108 l3 3 l5 -6" stroke="{INK}" stroke-width="2" fill="none" '
+                 f'stroke-linecap="round" stroke-linejoin="round"/></g>')
+    return "".join(g)
+
+
+def tile(idx, accent, kind, name, desc, tag, delay):
     W, H = 400, 300
     b = [f'<g class="card"{anim("swing", 1.0, delay)}>', frame(W, H)]
     b.append(f'<rect x="28" y="0" width="64" height="4" rx="2" fill="{accent}"/>')
     b.append(t(28, 44, f"{idx:02d}", "mb", 12.5, accent) + t(56, 44, tag, "m", 12.5, MUTED))
-    # link badge with pulsing ring
     b.append(f'<circle cx="360" cy="40" r="17" fill="none" stroke="{accent}" stroke-width="1.5" class="fb"'
              + ("" if STATIC else f' style="animation:ring 2.4s ease-out {delay+1.9:.2f}s infinite"') + "/>")
     b.append(f'<circle cx="360" cy="40" r="17" fill="{PANEL}" stroke="{LINE}"/>' + arrow_ne(360, 40, 5.5, accent))
-    b.append(counter(24, 172, big, "s", 132, accent, begin=delay + 0.55, extra='letter-spacing="-2"'))
-    num_w = len(str(big)) * 132 * (0.45 if len(str(big)) > 1 else 0.36)
-    b.append(f'<g{anim("fade", .5, delay + 1.9)}>' + t(22 + num_w, 170, unit, "mb", 14, PAPER) + "</g>")
-    b.append(f'<g{anim("up", .6, delay + 0.9)}>' + t(28, 222, name, "s", 34, PAPER) + "</g>")
+    b.append(icon(kind, accent, delay))
+    b.append(f'<g{anim("up", .6, delay + 0.9)}>' + t(28, 230, name, "s", 34, PAPER) + "</g>")
     for i, line in enumerate(desc):
-        b.append(f'<g{anim("up", .6, delay + 1.05 + i*.1)}>' + t(29, 252 + i * 20, line, "m", 12.5, MUTED) + "</g>")
+        b.append(f'<g{anim("up", .6, delay + 1.05 + i*.1)}>' + t(29, 258 + i * 19, line, "m", 12.5, MUTED) + "</g>")
     b.append("</g>")
-    return svg(W, H, "".join(b), ["serif", "mono", "mono-bold"], ".card{transform-origin:50% 100%}",
-               f"{name}: {big} {unit.lower()}")
+    return svg(W, H, "".join(b), ["serif", "mono", "mono-bold"], ".card{transform-origin:50% 100%}", name)
 
 
 TILES = [
-    ("deal-floor", dict(idx=1, accent=AMBER, big=42, unit="AGENTS", name="Deal Floor",
-                        desc=["Investment banking agents chained", "into six mandates on Claude."],
-                        tag="INVESTMENT BANKING", delay=0.0)),
-    ("family-office", dict(idx=2, accent=GREEN, big=7, unit="SEATS", name="Family Office Desk",
-                           desc=["Self grading specialist seats, and", "a reviewer that checks every number."],
-                           tag="WEALTH", delay=0.15)),
-    ("pyramid-terminal", dict(idx=3, accent=BLUE, big=14, unit="FUNCTIONS", name="Pyramid Terminal",
-                              desc=["Bloomberg style terminal with a", "9 agent equity research pipeline."],
-                              tag="MARKETS", delay=0.3)),
+    ("agents", dict(idx=1, accent=AMBER, kind="agents", name="Agentic desks", tag="AGENTS",
+                    desc=["Specialist agents that run named", "methods and hand work to each other."],
+                    delay=0.0)),
+    ("terminals", dict(idx=2, accent=BLUE, kind="terminals", name="Research terminals", tag="MARKETS",
+                       desc=["Market and research terminals built", "for how analysts actually work."],
+                       delay=0.15)),
+    ("workflows", dict(idx=3, accent=GREEN, kind="workflows", name="Deal workflows", tag="EXECUTION",
+                       desc=["Mandates automated end to end, from", "first read to final deliverable."],
+                       delay=0.3)),
 ]
 
 

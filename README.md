@@ -10,12 +10,6 @@
 
 <br />
 
-<img src="cards/track.svg" width="100%" alt="Track record: PwC Deals, EFG Hermes, Klaris Capital, Provenance, Offset.AI, Babson, HEC Paris, UMBC" />
-
-<img src="cards/stack.svg" width="100%" alt="Stack: Python, Streamlit, Claude API, Perplexity, financial modeling, Bloomberg, Capital IQ, PitchBook" />
-
-<br />
-
 <a href="https://www.linkedin.com/in/yassin-tolba/"><img src="cards/btn-linkedin.svg" height="46" alt="LinkedIn" /></a>&nbsp;
 <a href="mailto:ytolba1@babson.edu"><img src="cards/btn-email.svg" height="46" alt="Email" /></a>&nbsp;
 <a href="https://pyramidterminal.streamlit.app/"><img src="cards/btn-terminal.svg" height="46" alt="Live terminal" /></a>

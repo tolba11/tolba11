@@ -147,9 +147,8 @@ def hero(asof):
              + t(43, 45, "TOLBA", "mb", 13, ON_ACCENT)
              + t(116, 45, "<GO>", "m", 13, AMBER)
              + t(170, 45, "FINANCE x AI SYSTEMS", "m", 13, MUTED)
-             + f'<circle cx="1003" cy="40" r="4" fill="{GREEN}"{anim("live", 1.6, 0, "ease-in-out", "infinite")}/>'
-             + t(1015, 45, "LIVE", "mb", 12, GREEN)
-             + t(1058, 45, "BOS · CAI", "m", 12, MUTED)
+             + f'<circle cx="1120" cy="40" r="4" fill="{GREEN}"{anim("live", 1.6, 0, "ease-in-out", "infinite")}/>'
+             + t(1132, 45, "LIVE", "mb", 12, GREEN)
              + "</g>")
     b.append(f'<line x1="32" y1="70" x2="{W-32}" y2="70" stroke="{LINE}"/>')
 
@@ -307,87 +306,6 @@ TILES = [
 ]
 
 
-# ── track record ─────────────────────────────────────────────────────────
-
-LANES = [
-    ("DEALS", AMBER, [("PwC", "Deals Advisory · Cairo"), ("EFG Hermes", "Investment Banking · Cairo"),
-                      ("Klaris Capital", "IB Analyst · New York"), ("+ Free Pier · Ubuntu Capital", "")]),
-    ("BUILD", GREEN, [("Provenance", "Growth & GTM · Boston"), ("Offset.AI", "Advisory board · acq. by Rogo"),
-                      ("Digital Com AI", "AI consulting"), ("Open source", "3 public agent desks")]),
-    ("SCHOOL", BLUE, [("Babson College", "M.S. Financial Mathematics"), ("HEC Paris", "Exchange"),
-                      ("UMBC", "B.S. Fin. Economics · NCAA D1")]),
-]
-
-
-def track():
-    W, H = 1200, 400
-    b = [frame(W, H)]
-    b.append(f'<g{anim("up", .7, .1)}>' + t(32, 46, "TRACK RECORD", "mb", 13, AMBER)
-             + t(32, 92, "Deals by day, systems by night.", "si", 40, PAPER) + "</g>")
-    y = 160
-    for li, (label, color, items) in enumerate(LANES):
-        ld = 0.4 + li * 0.35
-        b.append(f'<g{anim("fade", .5, ld)}>' + t(32, y + 5, label, "mb", 12, color) + "</g>")
-        b.append(f'<line x1="120" y1="{y}" x2="{W-32}" y2="{y}" stroke="{LINE}" stroke-width="1.5" '
-                 f'pathLength="1" stroke-dasharray="1"'
-                 + ("" if STATIC else f' style="animation:draw 1.2s ease-out {ld:.2f}s both"') + "/>")
-        x = 132
-        for ii, (title, sub) in enumerate(items):
-            ghost = sub == ""
-            tw = len(title) * 13 * MONO_W
-            sw = len(sub) * 11 * MONO_W
-            pw = max(tw, sw) + 30
-            ph = 34 if ghost else 52
-            top = y - ph / 2
-            d = ld + 0.3 + ii * 0.14
-            fill = INK if ghost else PANEL
-            stroke = LINE if ghost else color
-            g = (f'<rect x="{x}" y="{top}" width="{pw:.0f}" height="{ph}" rx="10" fill="{fill}" stroke="{stroke}" '
-                 f'stroke-opacity="{1 if ghost else .55}"/>')
-            if ghost:
-                g += t(x + 15, y + 5, title, "m", 13, MUTED)
-            else:
-                g += f'<circle cx="{x}" cy="{y}" r="3.5" fill="{color}"/>'
-                g += t(x + 15, y - 3, title, "mb", 13, PAPER) + t(x + 15, y + 15, sub, "m", 11, MUTED)
-            b.append(f'<g class="fb"{anim("pop", .55, d)}>{g}</g>')
-            x += pw + 18
-        y += 82
-    return svg(W, H, "".join(b), ["serif-italic", "mono", "mono-bold"], "", "Track record")
-
-
-# ── stack ────────────────────────────────────────────────────────────────
-
-STACK = [
-    ("BUILD", GREEN, ["Python", "Streamlit", "Claude API", "Perplexity Sonar", "Agent orchestration",
-                      "SKILL.md methods", "GitHub Actions"]),
-    ("DESK", AMBER, ["Three statement models", "DCF · LBO · M&A", "Bloomberg Terminal", "Capital IQ",
-                     "PitchBook", "FRED"]),
-    ("SPEAK", BLUE, ["Arabic", "English", "French"]),
-]
-
-
-def stack():
-    W, H = 1200, 330
-    b = [frame(W, H)]
-    b.append(f'<g{anim("up", .7, .1)}>' + t(32, 46, "THE STACK", "mb", 13, AMBER)
-             + t(32, 92, "A banker's desk, an engineer's toolkit.", "si", 40, PAPER) + "</g>")
-    y = 150
-    for ri, (label, color, chips) in enumerate(STACK):
-        b.append(f'<g{anim("fade", .5, .4 + ri*.3)}>' + t(32, y + 5, label, "mb", 12, color) + "</g>")
-        x = 120
-        for ci, chip in enumerate(chips):
-            cw = len(chip) * 13 * MONO_W + 30
-            d = 0.5 + ri * 0.3 + ci * 0.07
-            b.append(f'<g class="fb"{anim("pop", .5, d)}>'
-                     f'<rect x="{x}" y="{y-17}" width="{cw:.0f}" height="34" rx="17" fill="{PANEL}" '
-                     f'stroke="{color}" stroke-opacity=".45"/>'
-                     f'<circle cx="{x+15}" cy="{y}" r="3" fill="{color}"/>'
-                     + t(x + 25, y + 4.5, chip, "m", 13, PAPER) + "</g>")
-            x += cw + 12
-        y += 58
-    return svg(W, H, "".join(b), ["serif-italic", "mono"], "", "Stack")
-
-
 # ── buttons ──────────────────────────────────────────────────────────────
 
 def button(label, accent, w):
@@ -402,8 +320,7 @@ def button(label, accent, w):
 def main():
     OUT.mkdir(exist_ok=True)
     asof = dt.date.today().strftime("%d %b %Y").upper()
-    cards = {"hero.svg": hero(asof), "track.svg": track(), "stack.svg": stack(),
-             "btn-linkedin.svg": button("LINKEDIN", BLUE, 200),
+    cards = {"hero.svg": hero(asof), "btn-linkedin.svg": button("LINKEDIN", BLUE, 200),
              "btn-email.svg": button("EMAIL", AMBER, 160),
              "btn-terminal.svg": button("LIVE TERMINAL", GREEN, 250)}
     for name, kw in TILES:

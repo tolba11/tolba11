@@ -160,9 +160,9 @@ def hero(asof):
 
     # typed terminal lines
     lines = [
-        ("deals ", "PwC Deals · EFG Hermes · Klaris Capital"),
-        ("builds", "AI agent desks for deal teams & family offices"),
-        ("study ", "M.S. Financial Mathematics, Babson College"),
+        ("agents", "42 banking methods, chained into mandates"),
+        ("desks ", "specialist seats that grade their own work"),
+        ("ships ", "a live Bloomberg style terminal on Streamlit"),
     ]
     y0, lh, size = 304, 28, 15.5
     cw = size * MONO_W
@@ -227,18 +227,18 @@ def hero(asof):
     last_y = ma[-1][1]
     b.append(f'<g{anim("pop", .5, 2.8)} class="fb">'
              f'<rect x="{px+pw-54}" y="{last_y-11:.1f}" width="44" height="22" rx="4" fill="{AMBER}"/>'
-             + t(px + pw - 47, last_y + 4.5, "2027", "mb", 12, ON_ACCENT) + "</g>")
+             + t(px + pw - 47, last_y + 4.5, "SHIP", "mb", 12, ON_ACCENT) + "</g>")
 
     # ticker tape
     ty = 412
     b.append(f'<rect x="0" y="{ty-24}" width="{W}" height="{H-ty+24}" fill="{PANEL}"/>'
              f'<line x1="0" y1="{ty-24}" x2="{W}" y2="{ty-24}" stroke="{LINE}"/>')
     items = [
-        ("DEAL FLOOR", "42 AGENTS", True), ("FAMILY OFFICE DESK", "7 SEATS", True),
-        ("PYRAMID TERMINAL", "LIVE", True), ("PWC DEALS", "6 LIVE ENGAGEMENTS", True),
-        ("VCIC @ BU", "3RD PLACE", True), ("OFFSET.AI", "ACQ. BY ROGO", True),
-        ("BABSON M.S. FIN MATH", "DEC 2026", True), ("NCAA D1", "SWIMMER", True),
-        ("ARABIC · ENGLISH · FRENCH", "", False), ("AS OF", asof, False),
+        ("DEAL FLOOR", "42 AGENTS", True), ("SELL SIDE M&A", "27 AGENTS", True),
+        ("BUY SIDE", "22 AGENTS", True), ("SPONSOR LBO", "18 AGENTS", True),
+        ("CAPITAL RAISE", "22 AGENTS", True), ("FAMILY OFFICE DESK", "7 SEATS", True),
+        ("PYRAMID TERMINAL", "LIVE", True), ("EQUITY RESEARCH", "9 AGENT PIPELINE", True),
+        ("AS OF", asof, False),
     ]
     size = 14
     cw = size * MONO_W
@@ -321,7 +321,6 @@ def main():
     OUT.mkdir(exist_ok=True)
     asof = dt.date.today().strftime("%d %b %Y").upper()
     cards = {"hero.svg": hero(asof), "btn-linkedin.svg": button("LINKEDIN", BLUE, 200),
-             "btn-email.svg": button("EMAIL", AMBER, 160),
              "btn-terminal.svg": button("LIVE TERMINAL", GREEN, 250)}
     for name, kw in TILES:
         cards[f"tile-{name}.svg"] = tile(**kw)

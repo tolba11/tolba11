@@ -11,7 +11,6 @@
 <br />
 
 <a href="https://www.linkedin.com/in/yassin-tolba/"><img src="cards/btn-linkedin.svg" height="46" alt="LinkedIn" /></a>&nbsp;
-<a href="mailto:ytolba1@babson.edu"><img src="cards/btn-email.svg" height="46" alt="Email" /></a>&nbsp;
 <a href="https://pyramidterminal.streamlit.app/"><img src="cards/btn-terminal.svg" height="46" alt="Live terminal" /></a>
 
 </div>

@@ -156,7 +156,7 @@ def hero(asof):
     b.append(f'<g{anim("up", .9, .25)}>'
              + t(28, 196, "Yassin Tolba", "s", 128, "url(#shine)", 'letter-spacing="-1"')
              + "</g>")
-    b.append(f'<g{anim("up", .9, .5)}>' + t(34, 250, "Finance, rebuilt as software.", "si", 40, MUTED) + "</g>")
+    b.append(f'<g{anim("up", .9, .5)}>' + t(34, 250, "Building software for financial services", "si", 40, MUTED) + "</g>")
 
     # typed terminal lines
     lines = [
@@ -268,7 +268,7 @@ def hero(asof):
     b.append("</g>")
     body = "".join(b)
     return svg(W, H, body, ["serif", "serif-italic", "mono", "mono-bold"], css,
-               "Yassin Tolba: Finance, rebuilt as software")
+               "Yassin Tolba: Building software for financial services")
 
 
 # ── project tiles ────────────────────────────────────────────────────────

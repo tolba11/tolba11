@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="cards/hero.svg" width="100%" alt="Yassin Tolba: Finance, rebuilt as software" />
+<img src="cards/hero.svg" width="100%" alt="Yassin Tolba: Building software for financial services" />
 
 <br />
 
